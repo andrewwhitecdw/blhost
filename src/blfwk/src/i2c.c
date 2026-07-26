@@ -137,6 +137,7 @@ int i2c_open(char *port)
     if (!i2c_check_functionality(fd))
     {
         fprintf(stderr, "Not an I2C port(%s).\n", port);
+        close(fd);
         return -1;
     }
 
