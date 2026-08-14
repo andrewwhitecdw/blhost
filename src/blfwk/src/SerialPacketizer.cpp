@@ -465,7 +465,7 @@ status_t SerialPacketizer::serial_send_ping_response()
     assert(m_peripheral);
 
     // Only reply if we're in an idle state
-    if (!m_serialContext.isAckNeeded || !m_serialContext.isBackToBackWrite || !m_serialContext.isAckAbortNeeded)
+    if (!m_serialContext.isAckNeeded && !m_serialContext.isBackToBackWrite && !m_serialContext.isAckAbortNeeded)
     {
         const uint8_t header[] = { kFramingPacketStartByte, kFramingPacketType_PingResponse };
         m_peripheral->write((const uint8_t *)&header, sizeof(header));
