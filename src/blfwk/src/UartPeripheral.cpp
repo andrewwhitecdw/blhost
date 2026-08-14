@@ -21,6 +21,7 @@ using namespace blfwk;
 // See uart_peripheral.h for documentation of this method.
 UartPeripheral::UartPeripheral(const char *port, long speed)
     : m_fileDescriptor(-1)
+    , port_name(NULL)
 {
     if (!init(port, speed))
     {
@@ -33,6 +34,14 @@ UartPeripheral::UartPeripheral(const char *port, long speed)
 bool UartPeripheral::init(const char *port, long speed)
 {
     assert(port);
+
+    // Free any previous port_name allocation before allocating a new one,
+    // so repeated calls to init() do not leak memory.
+    if (port_name)
+    {
+        free(port_name);
+        port_name = NULL;
+    }
 
     port_name = (char *)malloc(strlen(port) + 1 /*'\0'*/);
     strcpy(port_name, const_cast<char *>(port));
